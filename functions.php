@@ -1,7 +1,17 @@
 <?php
+    require_once __DIR__ . '/vendor/autoload.php';
+
+    use PHPMailer\PHPMailer\PHPMailer;
+    use PHPMailer\PHPMailer\Exception;
+
+    if (file_exists(__DIR__ . '/.env')) {
+        $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+        $dotenv->safeLoad();
+    }
+
 // routing functions
 
-    function get_file($name) {
+    function get_file($name, $link) {
         ob_start();
             include $name;
         return ob_get_clean();
@@ -276,25 +286,59 @@
         return $_SESSION['order']['id'];
     }
 
-    function user_registration($login, $birthday_date, $password, $date) {
+    function user_registration($login, $birthday_date, $password_hash, $date) {
         $destination = $login;
         $topic = "Confirmation of registration";
-        $text = "Please follow the link below to verify your email.\r\n\r\nhttp://localhost/registry?login=$destination&&birthday_date=$birthday_date&&password=$password&&date=$date";
+
+        $domain = $_ENV['APP_DOMAIN'];
+        if (!empty($_ENV['APP_PORT'])) {
+            $domain .= ':' . $_ENV['APP_PORT'];
+        }
+
+        $link = $domain . "/registry?login=" . urlencode($destination) 
+            . "&birthday_date=" . urlencode($birthday_date) 
+            . "&password=" . urlencode($password_hash) 
+            . "&date=" . urlencode($date);
+            
+        $text = "Please follow the link below to verify your email.\r\n\r\n" . $link;
         
-        send_email($destination, $topic, $text);
+        return send_email($destination, $topic, $text);
     }
 
     function send_email($destination, $topic, $text) {
-        $to = $destination;
-        $subject = $topic;
-        $message = $text;
-        $headers = array(
-            'From' => 'username@site.com',
-            'Reply-To' => 'username@site.com',
-            'X-Mailer' => 'PHP/' . phpversion()
-        );
+        $mail = new PHPMailer(true); // true = включить исключения (exceptions)
 
-        mail($to, $subject, $message, $headers);
+        try {
+            // 1. Настройки SMTP сервера
+            $mail->isSMTP();
+            $mail->Host       = $_ENV['MAIL_HOST'];
+            $mail->SMTPAuth   = true;
+            $mail->Username   = $_ENV['MAIL_USERNAME'];
+            $mail->Password   = $_ENV['MAIL_PASSWORD'];
+            $mail->SMTPSecure = $_ENV['MAIL_ENCRYPTION']; // 'ssl' или 'tls'
+            $mail->Port       = $_ENV['MAIL_PORT'];
+            $mail->CharSet    = 'UTF-8';
+
+            // 2. От кого и кому
+            $mail->setFrom($_ENV['MAIL_FROM'], $_ENV['MAIL_FROM_NAME']);
+            $mail->addAddress($destination);
+
+            // 3. Контент
+            $mail->isHTML(true);
+            $mail->Subject = $topic;
+            
+            // Делаем ссылку кликабельной в HTML-письме
+            $mail->Body    = "Please follow the link below to verify your email.<br><br><a href='{$text}'>{$text}</a>";
+            $mail->AltBody = $text; // Текстовая версия (если HTML отключен)
+
+            // 4. Отправляем
+            $mail->send();
+            return true;
+        } catch (Exception $e) {
+            // Если ошибка — пишем в лог, чтобы не ломать страницу для пользователя
+            error_log("Message could not be sent. Mailer Error: {$mail->ErrorInfo}");
+            return false;
+        }
     }
 
     function make_template() {

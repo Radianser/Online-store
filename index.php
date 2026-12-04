@@ -15,10 +15,10 @@
         } else {
             $title = ucfirst(str_replace('%20', ' ', $result[1]));
         }
-        $content = get_file("$result[0].php");
+        $content = get_file("$result[0].php", $link);
         $metatag = !empty($metatag[$result[0]]) ? $metatag[$result[0]] : "Our tastiest $title";
     } else {
-        $content = get_file("404.php");
+        $content = get_file("404.php", $link);
         $title = 'Page not found';
         $metatag = $metatag["404"];
     }
@@ -48,7 +48,8 @@
                 ?>
             </div>
             <script src="/js/vue@3.2.36.global.min.js" content-type="text/javascript"></script>
-            <script src="/js/script.min.js" content-type="text/javascript"></script>
+            <!-- <script src="/js/script.min.js" content-type="text/javascript"></script> -->
+             <script src="/js/originals/script.js" content-type="text/javascript"></script>
         </body>
     </html>
 <?php ob_end_flush(); ?>

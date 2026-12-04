@@ -52,10 +52,10 @@
                 if ($check === true) {
                     $login = $_POST['login'];
                     $birthday_date = $_POST['birthday_date'];
-                    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+                    $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
                     $date = date('Y-m-d');
 
-                    user_registration($login, $birthday_date, $password, $date);
+                    user_registration($login, $birthday_date, $password_hash, $date);
                     $_SESSION['flash'] = "We have sent you an email to confirm";
                 } else {
                     $_SESSION['flash'] = $check;

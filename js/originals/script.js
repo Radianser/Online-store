@@ -60,7 +60,7 @@ const app = Vue.createApp({
         },
         addProduct(e) {
             let id = e.target.dataset.id;
-            let url = 'http://localhost/cart.php';
+            let url = '/cart.php';
             let data = {action: 'add', id: id};
             
             fetch(url, {
@@ -88,7 +88,7 @@ const app = Vue.createApp({
         changeQuantity (e) {
             let id = e.target.dataset.id;
             let action = e.target.dataset.action;
-            let url = 'http://localhost/cart.php';
+            let url = '/cart.php';
             let data = {action: action, id: id};
 
             fetch(url, {
@@ -122,7 +122,7 @@ const app = Vue.createApp({
         },
         removeProduct (e) {
             let id = e.target.dataset.id;
-            let url = 'http://localhost/cart.php';
+            let url = '/cart.php';
             let data = {action: 'remove', id: id};
             let product = e.target.closest('div.cart-product-line');
             product.remove();
@@ -152,7 +152,7 @@ const app = Vue.createApp({
         },
         usePoints(e) {
             let points = e.target.value;
-            let url = 'http://localhost/cart.php';
+            let url = '/cart.php';
             let data = {action: 'use_points', points: points};
             
             fetch(url, {
@@ -268,7 +268,7 @@ const app = Vue.createApp({
         },
         makeOrder(arr) {
             let order_details = arr;
-            let url = 'http://localhost/cart.php';
+            let url = '/cart.php';
             let data = {action: 'order', order_details: order_details};
             
             fetch(url, {
@@ -300,7 +300,7 @@ const app = Vue.createApp({
             div.style.cssText += `--coordinate-x: ${50 - width/100}%; --coordinate-y: ${50 - height/100}%`;
         },
         serverDataSync() {
-            let url = 'http://localhost/cart.php';
+            let url = '/cart.php';
             let data = {action: 'sync'};
             
             fetch(url, {
