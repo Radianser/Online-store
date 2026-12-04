@@ -60,7 +60,7 @@ const app = Vue.createApp({
         },
         addProduct(e) {
             let id = e.target.dataset.id;
-            let url = '/cart.php';
+            let url = '/src/cart.php';
             let data = {action: 'add', id: id};
             
             fetch(url, {
@@ -88,7 +88,7 @@ const app = Vue.createApp({
         changeQuantity (e) {
             let id = e.target.dataset.id;
             let action = e.target.dataset.action;
-            let url = '/cart.php';
+            let url = '/src/cart.php';
             let data = {action: action, id: id};
 
             fetch(url, {
@@ -122,7 +122,7 @@ const app = Vue.createApp({
         },
         removeProduct (e) {
             let id = e.target.dataset.id;
-            let url = '/cart.php';
+            let url = '/src/cart.php';
             let data = {action: 'remove', id: id};
             let product = e.target.closest('div.cart-product-line');
             product.remove();
@@ -152,7 +152,7 @@ const app = Vue.createApp({
         },
         usePoints(e) {
             let points = e.target.value;
-            let url = '/cart.php';
+            let url = '/src/cart.php';
             let data = {action: 'use_points', points: points};
             
             fetch(url, {
@@ -268,7 +268,7 @@ const app = Vue.createApp({
         },
         makeOrder(arr) {
             let order_details = arr;
-            let url = '/cart.php';
+            let url = '/src/cart.php';
             let data = {action: 'order', order_details: order_details};
             
             fetch(url, {
@@ -300,7 +300,7 @@ const app = Vue.createApp({
             div.style.cssText += `--coordinate-x: ${50 - width/100}%; --coordinate-y: ${50 - height/100}%`;
         },
         serverDataSync() {
-            let url = '/cart.php';
+            let url = '/src/cart.php';
             let data = {action: 'sync'};
             
             fetch(url, {
@@ -350,9 +350,11 @@ const app = Vue.createApp({
             if (window.scrollY > 0) {
                 header.style.height = "70px";
                 main.style.marginTop = "70px";
+                main.style.minHeight = "calc(100svh - 70px - 121px)";
             } else {
                 header.style.height = "100px";
                 main.style.marginTop = "100px";
+                main.style.minHeight = "calc(100svh - 100px - 121px)";
             }
 
             let parallax = document.querySelector('.parallax');

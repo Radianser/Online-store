@@ -2,9 +2,9 @@
     ob_start();
     session_start();
     // session_destroy();
-    require_once 'connect.php';
-    require_once 'functions.php';
-    require_once 'metatag.php';
+    require_once __DIR__ . '/src/connect.php';
+    require_once __DIR__ . '/src/functions.php';
+    require_once __DIR__ . '/src/metatag.php';
     
     $url = $_SERVER['REQUEST_URI'];
     $result = check_url($url);
@@ -15,10 +15,10 @@
         } else {
             $title = ucfirst(str_replace('%20', ' ', $result[1]));
         }
-        $content = get_file("$result[0].php", $link);
+        $content = get_file("src/" . $result[0] . ".php", $link);
         $metatag = !empty($metatag[$result[0]]) ? $metatag[$result[0]] : "Our tastiest $title";
     } else {
-        $content = get_file("404.php", $link);
+        $content = get_file("src/404.php", $link);
         $title = 'Page not found';
         $metatag = $metatag["404"];
     }
@@ -31,7 +31,7 @@
             <meta name="theme-color" content="#060709" />
             <meta name="description" content="<?= $metatag ?>">
             <title><?= $title ?></title>
-            <link rel="stylesheet" href="/css/style.min.css" content-type="text/css">
+            <link rel="stylesheet" href="/css/style.css" content-type="text/css">
             <link rel="icon" href="/images/favicon.webp" type="image/webp">
             <?php
                 // error_reporting(E_ALL);
@@ -42,14 +42,13 @@
         <body>
             <div id="app">
                 <?php
-                    require_once 'templates/header.php';
+                    require_once __DIR__ . '/src/templates/header.php';
                     echo $content;
-                    require_once 'templates/footer.php';
+                    require_once __DIR__ . '/src/templates/footer.php';
                 ?>
             </div>
             <script src="/js/vue@3.2.36.global.min.js" content-type="text/javascript"></script>
-            <!-- <script src="/js/script.min.js" content-type="text/javascript"></script> -->
-             <script src="/js/originals/script.js" content-type="text/javascript"></script>
+            <script src="/js/originals/script.js" content-type="text/javascript"></script>
         </body>
     </html>
 <?php ob_end_flush(); ?>
