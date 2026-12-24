@@ -19,18 +19,6 @@
 	{
 		private $minutes_to_expire = 15;
 
-
-		public function get_csrf_token(Request $request): string
-		{
-			var_dump($request); die();
-
-			if(!isset($_SESSION['csrf_token'])) {
-				$_SESSION['csrf_token'] = $this->get_random_string(40);
-			}
-
-			return json_encode(['csrf_token' => $_SESSION['csrf_token']]);
-		}
-
 		public function get_auth_user(Request $request): string
 		{
 			if(isset($_SESSION['user'])) {

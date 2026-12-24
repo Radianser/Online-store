@@ -34,7 +34,7 @@
 							$post_params = json_decode(file_get_contents('php://input'), true)['data'] ?? [];
 						}
 
-						$csrf_result = $middlware->csrf_validation($route->method, $post_params);
+						$csrf_result = $middlware->csrf_validation($route->method);
 						if($csrf_result !== true) {
 							return $csrf_result;
 						}

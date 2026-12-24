@@ -5,8 +5,7 @@
 	{
 		public function render(Page $page)
 		{
-			// return $this->renderLayout($page, $this->renderView($page));
-			return $this->renderLayout($page);
+			return $this->renderLayout($page, $this->renderView($page));
 		}
 		
 		private function renderLayout(Page $page, $content = '')
@@ -21,28 +20,28 @@
 					include $layoutPath;
 				return ob_get_clean();
 			} else {
-				if(MODE === 'dev') {
+				if(!APP_PROD_MODE) {
 					echo "Не найден файл с макетом по пути $layoutPath"; die();
 				}
 			}
 		}
 		
-		// private function renderView(Page $page)
-		// {
-		// 	if ($page->view) {
-		// 		$viewPath = $_SERVER['DOCUMENT_ROOT'] . "/project/views/{$page->view}.php";
+		private function renderView(Page $page)
+		{
+			if ($page->view) {
+				$viewPath = $_SERVER['DOCUMENT_ROOT'] . "/project/views/{$page->view}.php";
 				
-		// 		if (file_exists($viewPath)) {
-		// 			ob_start();
-		// 				$data = $page->data;
-		// 				extract($data);
-		// 				include $viewPath;
-		// 			return ob_get_clean();
-		// 		} else {
-		// 			if(MODE === 'dev') {
-		// 				echo "Не найден файл с представлением по пути $viewPath"; die();
-		// 			}
-		// 		}
-		// 	}
-		// }
+				if (file_exists($viewPath)) {
+					ob_start();
+						$data = $page->data;
+						extract($data);
+						include $viewPath;
+					return ob_get_clean();
+				} else {
+					if(!APP_PROD_MODE) {
+						echo "Не найден файл с представлением по пути $viewPath"; die();
+					}
+				}
+			}
+		}
 	}

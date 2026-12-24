@@ -24,13 +24,7 @@ export const useUserStore = defineStore('userStore', {
     actions: {
         getAuthUser: async () => {
             try {
-                // const response = await api.getAuthUser();
-
-                const response = await axios.put('/api/csrf-token/1234?num=2', {
-                    data: { test: 'test' }
-                });
-
-                console.log('response:', response.data);
+                const response = await api.getAuthUser();
 
                 // set((store) => ({
                 //     state: { ...store.state, ...response.data }

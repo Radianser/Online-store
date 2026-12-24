@@ -20,7 +20,7 @@
             $stmt->execute();
             $result = $stmt->get_result();
 
-			if(!$result && MODE === 'dev') {
+			if(!$result && !APP_PROD_MODE) {
 				die(mysqli_error(self::$link));
 			}
 
@@ -35,7 +35,7 @@
 				$stmt->execute();
 				$result = $stmt->get_result();
 
-				if(!$result && MODE === 'dev') {
+				if(!$result && !APP_PROD_MODE) {
 					die(mysqli_error(self::$link));
 				}
 
@@ -44,7 +44,7 @@
 			} else {
 				$result = mysqli_query(self::$link, $query);
 
-				if(!$result && MODE === 'dev') {
+				if(!$result && !APP_PROD_MODE) {
 					die(mysqli_error(self::$link));
 				}
 
@@ -60,7 +60,7 @@
             $stmt->execute();
             $result = $stmt->insert_id;
 
-			if(!$result && MODE === 'dev') {
+			if(!$result && !APP_PROD_MODE) {
 				die(mysqli_error(self::$link));
 			}
 

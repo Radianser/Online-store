@@ -6,6 +6,7 @@ services:
     container_name: php
     volumes:
       - ./server:/var/www/html
+      - ./.env:/run/config/app.env:ro
     depends_on:
       mysql:
         condition: service_healthy

@@ -2,10 +2,21 @@
 	use \Core\Route;
 	
 	return [
-		Route::get('/get-auth-user', 'AuthController', 'get_auth_user'),
-		Route::put('/csrf-token/:id', 'AuthController', 'get_csrf_token'),
+		Route::get('/get-test-view', '', function() {
+			$controller = new \Project\Controllers\AuthController();
+			return $controller->render('SomeView', [
+				'param' => $_SESSION['csrf_token']
+			], [
+				'layout' => 'default',
+				'title' => 'My new view',
+				'description' => 'This is a description for my new view',
+			]);
+		}),
 
-
+		Route::get('/csrf-token', '', function() {
+			return json_encode(['csrfToken' => $_SESSION['csrf_token']]);
+		}),
+		Route::post('/get-auth-user', 'AuthController', 'get_auth_user'),
 
 		Route::get('/', 'MainController', 'index')->middlware(['online']),
 		Route::get('/about', 'MainController', 'about')->middlware(['online']),

@@ -1,0 +1,1 @@
+<b>Test view: </b><?= $data['param'] ?>

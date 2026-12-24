@@ -10,7 +10,7 @@ const envDir = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, envDir, 'VITE_')
     // console.log('env: ', env)
-    // console.log('mode: ', mode)
+    // console.log('mode: ', mode) // 'production' or 'development'
 
     return {
         plugins: [
@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
         envDir: '../',
         server: {
             host: true,
-            port: mode === 'prod'
+            port: mode === 'production'
                 ? Number(env.VITE_WEB_CLIENT_PROD_PORT)
                 : Number(env.VITE_WEB_CLIENT_DEV_PORT),
             proxy: {
