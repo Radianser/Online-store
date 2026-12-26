@@ -1,5 +1,22 @@
 @import './base.css';
 
+h1 {
+    font-family: "Ubuntu-Bold";
+}
+
+h2,
+h3,
+h4 {
+    font-family: "Ubuntu-Medium";
+}
+
+a,
+p,
+div,
+li {
+    font-family: "Ubuntu-Light";
+}
+
 /* #app {
   max-width: 1280px;
   margin: 0 auto;
@@ -7,27 +24,25 @@
   font-weight: normal;
 } */
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+a {
+    text-decoration: none;
+    color: var(--vt-c-white);
+    transition: 0.4s;
 }
 
 @media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+    a:hover {
+        color: var(--vt-c-accent);
+    }
 }
 
 @media (min-width: 1024px) {
-  /* body {
+    /* body {
     display: flex;
     place-items: center;
   } */
 
-  /* #app {
+    /* #app {
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: 0 2rem;

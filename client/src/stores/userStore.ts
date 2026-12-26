@@ -24,7 +24,7 @@ export const useUserStore = defineStore('userStore', {
     actions: {
         getAuthUser: async () => {
             try {
-                const response = await api.getAuthUser();
+                // const response = await api.getAuthUser();
 
                 // set((store) => ({
                 //     state: { ...store.state, ...response.data }
